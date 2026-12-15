@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeismoAlert | Panel de administración</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="barra">
+    <div class="marca">
+      <span class="punto"></span>
+      <h1>SeismoAlert</h1>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Panel principal -->
+    <section id="vista-panel">
+
+      <p id="aviso" class="aviso oculto"></p>
+
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <h3>Estado actual</h3>
+          <span id="estado-badge" class="badge">—</span>
+          <p id="estado-detalle" class="texto-suave">Sin datos</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Última variación</h3>
+          <p class="valor-grande"><span id="valor-variacion">—</span> <small id="unidad-variacion">m/s²</small></p>
+          <p class="texto-suave">Umbral: <span id="texto-umbral"></span> m/s²</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Aceleraciones</h3>
+          <ul class="ejes">
+            <li><span>X</span><strong id="eje-x">—</strong></li>
+            <li><span>Y</span><strong id="eje-y">—</strong></li>
+            <li><span>Z</span><strong id="eje-z">—</strong></li>
+          </ul>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Última lectura</h3>
+          <p id="ultima-fecha" class="fecha">—</p>
+          <p id="conexion" class="conexion">Sin datos</p>
+        </article>
+      </div>
+
+      <div class="controles">
+        <label for="sel-cantidad">Lecturas a mostrar en las gráficas</label>
+        <select id="sel-cantidad">
+          <option value="5">Últimas 5</option>
+          <option value="10" selected>Últimas 10</option>
+          <option value="15">Últimas 15</option>
+          <option value="30">Últimas 30</option>
+        </select>
+      </div>
+
+      <section class="tarjeta">
+        <h2>Variación histórica</h2>
+        <div class="grafica"><canvas id="grafica-variacion"></canvas></div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Aceleraciones por eje</h2>
+        <div class="grafica"><canvas id="grafica-ejes"></canvas></div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Eventos de vibración detectados</h2>
+        <div class="tabla-caja">
+          <table>
+            <thead>
+              <tr><th>Fecha y hora</th><th>Dispositivo</th><th>Variable</th><th>Valor</th><th>Unidad</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tabla-eventos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Historial de mediciones</h2>
+        <div class="tabla-caja">
+          <table>
+            <thead>
+              <tr><th>Fecha y hora</th><th>Variación</th><th>X</th><th>Y</th><th>Z</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="tabla-lecturas"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <footer class="pie">
+    SeismoAlert es un prototipo de detección de vibraciones. No es un detector sísmico certificado ni permite predecir terremotos.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
